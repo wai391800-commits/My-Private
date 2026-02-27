@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Private Vault</title>
+    <style>
+        body { font-family: 'Pyidaungsu', sans-serif; text-align: center; margin-top: 50px; background-color: #f0f2f5; }
+        .container { background: white; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); max-width: 90%; }
+        input { padding: 12px; margin: 10px; border: 1px solid #ddd; border-radius: 8px; width: 80%; }
+        button { padding: 12px 25px; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #content { display: none; }
+        .folder-card { background-color: #fff3cd; border: 2px dashed #ffeeba; padding: 25px; border-radius: 15px; cursor: pointer; text-decoration: none; color: #856404; display: block; margin-top: 20px; transition: 0.3s; }
+        .folder-card:hover { background-color: #ffeeba; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <div id="login-section" class="container">
+        <h2>🔐 လုံခြုံရေးကုဒ် ရိုက်ပါ</h2>
+        <input type="password" id="pass-input" placeholder="Password ကို ရိုက်ထည့်ပါ...">
+        <br>
+        <button onclick="checkPassword()">ဝင်မည်</button>
+        <p id="error-msg" style="color:red; margin-top: 10px;"></p>
+    </div>
+
+    <div id="content" class="container">
+        <h1>ကြိုဆိုပါတယ် သူငယ်ချင်း!</h1>
+        <p>ငါ့ရဲ့ အရေးကြီး Data တွေနဲ့ ဓာတ်ပုံတွေကို အောက်က Folder ထဲမှာ သိမ်းထားတယ် -</p>
+
+        <a href="https://drive.google.com/drive/folders/1VJG1tN54fT72Q_9wCQNy2U4-qhsPWItT" target="_blank" class="folder-card">
+            <span style="font-size: 60px;">📁</span>
+            <h3>ကျွန်ုပ်၏ ဓာတ်ပုံမှတ်တမ်းများ</h3>
+            <p>(နှိပ်ပြီး ဝင်ကြည့်နိုင်သည်)</p>
+        </a>
+
+        <br><br>
+        <button onclick="location.reload()" style="background-color: #dc3545;">ထွက်မည် (Log Out)</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var password = document.getElementById("pass-input").value;
+            // Password ကို ဒီမှာ ပြောင်းပါ (လက်ရှိက 12345)
+            if (password === "322022") {
+                document.getElementById("login-section").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            } else {
+                document.getElementById("error-msg").innerText = "Password မှားနေပါတယ်၊ ပြန်ကြိုးစားပါ။";
+            }
+        }
+    </script>
+
+</body>
+</html>
