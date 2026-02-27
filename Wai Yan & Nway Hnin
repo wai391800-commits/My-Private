@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Wai Yan & Nway Hnin Oo - Our Private Memories</title>
+    
+    <meta name="description" content="Wai Yan & Nway Hnin Oo ရဲ့ အမှတ်တရများနှင့် လျှို့ဝှက်ဓာတ်ပုံစုစည်းမှု။">
+    <meta name="keywords" content="Wai Yan, Nway Hnin Oo, Private Vault, My Private">
+    <meta name="author" content="Wai Yan & Nway Hnin Oo">
+
+    <style>
+        body { font-family: 'Pyidaungsu', sans-serif; text-align: center; margin-top: 50px; background-color: #f0f2f5; }
+        .container { background: white; padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); max-width: 90%; }
+        input { padding: 12px; margin: 10px; border: 1px solid #ddd; border-radius: 8px; width: 80%; }
+        button { padding: 12px 25px; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #content { display: none; }
+        .folder-card { background-color: #fff3cd; border: 2px dashed #ffeeba; padding: 25px; border-radius: 15px; cursor: pointer; text-decoration: none; color: #856404; display: block; margin-top: 20px; transition: 0.3s; }
+        .folder-card:hover { background-color: #ffeeba; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <div id="login-section" class="container">
+        <h2>🔐 Wai Yan & Nway Hnin Oo Vault</h2>
+        <p>လုံခြုံရေးကုဒ် ရိုက်ထည့်ပါ</p>
+        <input type="password" id="pass-input" placeholder="Password...">
+        <br>
+        <button onclick="checkPassword()">ဝင်မည်</button>
+        <p id="error-msg" style="color:red; margin-top: 10px;"></p>
+    </div>
+
+    <div id="content" class="container">
+        <h1>ကြိုဆိုပါတယ် ချစ်ဇနီးလေးရေ!</h1>
+        <p>ကျွန်ုပ်တို့၏ အမှတ်တရများကို အောက်ပါ Folder တွင် ကြည့်ရှုနိုင်သည် -</p>
+
+        <a href="https://drive.google.com/drive/folders/1VJG1tN54fT72Q_9wCQNy2U4-qhsPWItT" target="_blank" class="folder-card">
+            <span style="font-size: 60px;">📁</span>
+            <h3>Our Memories Folder</h3>
+            <p>(Click to Open)</p>
+        </a>
+
+        <br><br>
+        <button onclick="location.reload()" style="background-color: #dc3545;">ထွက်မည် (Log Out)</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var password = document.getElementById("pass-input").value;
+            // Password ကို မင်းပေးခဲ့တဲ့ 322022 အတိုင်း ထည့်ထားတယ်
+            if (password === "322022") {
+                document.getElementById("login-section").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            } else {
+                document.getElementById("error-msg").innerText = "Password မှားနေပါတယ်၊ ပြန်ကြိုးစားပါ။";
+            }
+        }
+    </script>
+
+</body>
+</html>
